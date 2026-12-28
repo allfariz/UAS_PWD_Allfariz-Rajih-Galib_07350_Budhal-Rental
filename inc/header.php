@@ -20,7 +20,7 @@ function menu(string $file, string $teks): string
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($judul) ?> | <?= NAMA_USAHA ?></title>
-    <link rel="icon" href="<?= $akar ?>assets/img/logo.svg" type="image/svg+xml">
+    <link rel="icon" href="<?= $akar ?>assets/img/logo.png" type="image/png">
     <link rel="stylesheet" href="<?= $akar ?>assets/css/style.css">
     <script src="<?= $akar ?>assets/js/app.js" defer></script>
 </head>
@@ -29,7 +29,7 @@ function menu(string $file, string $teks): string
 <header class="kepala">
     <div class="wadah kepala-isi">
         <a class="merek" href="<?= $akar ?>index.php">
-            <img src="<?= $akar ?>assets/img/logo.svg" alt="" width="40" height="40">
+            <img src="<?= $akar ?>assets/img/logo.png" alt="" width="100" height="40">
             <span><?= NAMA_USAHA ?></span>
         </a>
         <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="menu-utama">Menu</button>
