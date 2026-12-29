@@ -1,6 +1,6 @@
 <?php
 // Daftar mobil. Tanggal disaring oleh PHP (butuh database),
-// sedangkan nama, tipe, transmisi, dan urutan harga disaring oleh JavaScript.
+// sedangkan nama, tipe, transmisi, dan urutan harga disaring oleh JavaScript (assets/js/pencarian.js).
 require 'inc/fungsi.php';
 require 'inc/gambar_mobil.php';
 batalkan_kedaluwarsa();
@@ -31,9 +31,20 @@ if ($rentang) {
 }
 $tipe_ada = array_unique(array_column($mobil, 'tipe'));
  
+// Bahan untuk panel pencarian: mobil yang paling sering dipesan dan artikel bantuan.
+$populer = $db->query("SELECT m.nama FROM pesanan p JOIN mobil m ON m.id = p.mobil_id
+                       WHERE m.aktif = 1 AND p.status <> 'Batal'
+                       GROUP BY m.id, m.nama ORDER BY COUNT(*) DESC LIMIT 3")->fetchAll(PDO::FETCH_COLUMN);
+$artikel = $db->query('SELECT id, judul, isi FROM artikel ORDER BY dibuat DESC')->fetchAll();
+ 
+// Angka waktu ubah file ditempel di alamatnya, supaya browser selalu mengambil versi terbaru.
+$versi = fn($file) => $file . '?v=' . filemtime(__DIR__ . '/' . $file);
+ 
 $judul = 'Daftar mobil';
 require 'inc/header.php';
 ?>
+<link rel="stylesheet" href="<?= $versi('assets/css/pencarian.css') ?>">
+<script type="module" src="<?= $versi('assets/js/pencarian.js') ?>"></script>
 <section class="wadah bagian">
     <h1><?= $rentang ? 'Kosong ' . tanggal($mulai) . ' sampai ' . tanggal($selesai) : 'Daftar mobil' ?></h1>
  
@@ -49,8 +60,14 @@ require 'inc/header.php';
     </form>
     <?php if ($salah): ?><p class="kilat kilat-gagal" role="alert"><?= e($salah) ?></p><?php endif ?>
  
-    <div class="saring" id="saring">
-        <label>Cari nama <input type="search" id="saring-nama" placeholder="Misalnya Avanza"></label>
+    <div class="saring" id="pencarian" data-populer="<?= e(json_encode($populer)) ?>" data-artikel="<?= e(json_encode($artikel)) ?>">
+        <div class="cari-kotak" id="cari-kotak">
+            <label>Cari mobil
+                <input type="search" id="saring-nama" placeholder="Nama atau tipe, misalnya Avanza" autocomplete="off"
+                       aria-controls="panel-cari" aria-expanded="false">
+            </label>
+            <div class="panel-cari" id="panel-cari" hidden></div>
+        </div>
         <label>Tipe
             <select id="saring-tipe">
                 <option value="">Semua tipe</option>
@@ -69,10 +86,6 @@ require 'inc/header.php';
     <ul class="kisi" id="daftar-mobil">
         <?php foreach ($mobil as $m) require 'inc/kartu_mobil.php' ?>
     </ul>
-    <div class="kosong" id="saran" hidden>
-        <p id="saran-teks" role="status"></p>
-        <div class="aksi" id="saran-pilihan"></div>
-    </div>
     <p class="kosong" id="tidak-ada" <?= $mobil ? 'hidden' : '' ?>>Tidak ada mobil yang cocok. Coba ganti tanggal atau longgarkan saringannya.</p>
 </section>
 <?php require 'inc/footer.php' ?>
