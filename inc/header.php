@@ -21,7 +21,7 @@ function menu(string $file, string $teks): string
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($judul) ?> | <?= NAMA_USAHA ?></title>
     <link rel="icon" href="<?= $akar ?>assets/img/logo.png" type="image/png">
-    <link rel="stylesheet" href="<?= $akar ?>assets/css/style.css">
+    <link rel="stylesheet" href="<?= $akar ?>assets/css/style.css?v=4">
     <script src="<?= $akar ?>assets/js/app.js" defer></script>
 </head>
 <body>

@@ -138,7 +138,6 @@ img, svg { display: block; max-width: 100%; }
 .judul-baris h1, .judul-baris h2 { margin: 0; }
 .daftar-artikel li { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1.5rem; padding: 1.1rem 0 .9rem; border-top: 1px solid var(--garis); }
 .daftar-artikel a { font-size: 1.2rem; font-weight: 700; text-decoration: none; }
-.daftar-artikel a:hover { text-decoration: underline; }
 .daftar-artikel time { color: var(--redup); }
 .daftar-artikel p { grid-column: 1 / -1; margin: 0; max-width: 70ch; }
 .bacaan { max-width: 720px; }
