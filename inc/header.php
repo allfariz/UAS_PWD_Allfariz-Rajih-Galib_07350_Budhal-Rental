@@ -30,7 +30,6 @@ function menu(string $file, string $teks): string
     <div class="wadah kepala-isi">
         <a class="merek" href="<?= $akar ?>index.php">
             <img src="<?= $akar ?>assets/img/logo.png" alt="" width="100" height="40">
-            <span><?= NAMA_USAHA ?></span>
         </a>
         <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="menu-utama">Menu</button>
         <nav id="menu-utama" class="menu" aria-label="Menu utama">
