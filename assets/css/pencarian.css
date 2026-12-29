@@ -1,0 +1,54 @@
+/* Panel saran di bawah kotak cari pada halaman daftar mobil.
+   Warnanya memakai variabel dari style.css. */
+.cari-kotak { position: relative; }
+.panel-cari {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% - .6rem);
+    left: 0;
+    right: 0;
+    max-height: min(70vh, 520px);
+    overflow-y: auto;
+    background: var(--putih);
+    border: 1px solid var(--garis);
+    border-radius: var(--sudut);
+    box-shadow: 0 14px 32px rgb(22 33 28 / .16);
+}
+.panel-cari button { font: inherit; color: inherit; cursor: pointer; }
+.cari-kelompok { padding: .9rem .75rem .6rem; }
+.cari-kelompok + .cari-kelompok { border-top: 1px solid var(--garis); }
+.cari-judul { margin: 0 .5rem .35rem; font-size: .9rem; font-weight: 600; color: var(--redup); }
+ 
+/* Baris mobil: gambar kecil, nama, harga */
+.cari-mobil { display: flex; align-items: center; gap: .9rem; padding: .45rem .5rem; border-radius: 6px; color: inherit; text-decoration: none; }
+.cari-gambar { flex: none; width: 84px; height: 52px; display: grid; place-items: center; overflow: hidden; background: var(--hijau-muda); border-radius: 6px; }
+.cari-gambar svg { width: 88%; }
+.cari-gambar img { width: 100%; height: 100%; object-fit: cover; }
+.cari-nama, .cari-harga { display: block; line-height: 1.35; }
+.cari-nama strong { font-weight: 800; color: var(--hijau); }
+.cari-harga { font-size: .95rem; color: var(--redup); }
+ 
+/* Pilihan berbentuk chip */
+.cari-deret { display: flex; flex-wrap: wrap; gap: .5rem; padding: .2rem .5rem .4rem; }
+.panel-cari .chip { padding: .4em .95em .25em; font-weight: 600; background: var(--hijau-muda); border: 1px solid transparent; border-radius: 99px; }
+ 
+/* Riwayat dan bantuan */
+.cari-riwayat { display: flex; align-items: center; }
+.panel-cari .cari-ulang { flex: 1; padding: .5rem .5rem .4rem; text-align: left; background: none; border: 0; border-radius: 6px; }
+.panel-cari .cari-hapus { width: 2.5rem; height: 2.5rem; background: none; border: 0; border-radius: 6px; font-size: 1.3rem; line-height: 1; color: var(--redup); }
+.cari-bantuan { display: block; padding: .45rem .5rem .35rem; border-radius: 6px; }
+ 
+/* Salah ketik */
+.panel-cari .cari-maksud { display: block; width: 100%; padding: .85rem 1.25rem .7rem; text-align: left; background: #fff3cc; border: 0; }
+.cari-maksud strong { text-decoration: underline; text-underline-offset: .2em; }
+ 
+/* Tidak ada yang cocok */
+.cari-buntu { padding: 1.4rem 1rem 1.3rem; text-align: center; }
+.cari-buntu p { margin-bottom: .7rem; font-weight: 700; }
+.cari-buntu .cari-deret { justify-content: center; margin-bottom: .8rem; }
+ 
+.cari-mobil:hover, .cari-ulang:hover, .cari-hapus:hover, .cari-bantuan:hover { background: var(--hijau-muda); }
+.panel-cari .chip:hover { border-color: var(--hijau); }
+.panel-cari .cari-maksud:hover { background: #ffebad; }
+.panel-cari :focus-visible { outline-offset: -3px; box-shadow: none; outline-color: var(--hijau); }
+ 
