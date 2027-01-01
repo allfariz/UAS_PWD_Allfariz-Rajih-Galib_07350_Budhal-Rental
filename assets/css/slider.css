@@ -1,0 +1,81 @@
+/* Gambar yang bergeser sendiri di belakang kotak "Mau budhal kapan?".
+   Susunannya dari bawah ke atas: gambar, lapisan gelap, lalu tulisan dan form. */
+/* Kotaknya selebar layar dan menempel ke navbar. */
+.hero { padding-top: 0; }
+.hero > .wadah { width: 100%; }
+
+.rambu-gambar {
+    --tepi: max(1.25rem, (100% - 1120px) / 2); /* supaya isi kotak sejajar dengan logo di navbar */
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(2.5rem, 9vw, 9rem) var(--tepi); /* angka 9vw dan 9rem = tinggi kotak */
+    background: var(--aspal);
+    border-radius: 0;
+    outline: 0;
+}
+.slider-gambar { position: absolute; inset: 0; z-index: -1; }
+
+/* Lapisan gelap supaya tulisan putih tetap terbaca. Angka terakhir = tingkat gelapnya (0 sampai 1). */
+.slider-gambar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(90deg, rgb(0 0 0 / .68), rgb(0 0 0 / .4));
+}
+
+/* Gambar menunggu di kanan, masuk ke tengah, lalu keluar ke kiri. */
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 75% 100%;
+    translate: 100%;
+    visibility: hidden;
+}
+.slide.aktif, .slide.keluar { visibility: visible; transition: translate .9s cubic-bezier(.6, 0, .2, 1); }
+.slide.aktif { translate: 0; z-index: 1; } /* selalu di atas gambar yang keluar */
+.slide.keluar { translate: -100%; }
+
+/* Titik di pojok: satu titik untuk satu gambar. Kotak tombolnya lebih besar dari titiknya supaya gampang ditekan di HP. */
+.slider-titik { position: absolute; right: var(--tepi); bottom: 1.25rem; display: flex; }
+.slider-titik button {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+.slider-titik button::before {
+    content: '';
+    box-sizing: border-box;
+    width: 8px; /* ukuran titik */
+    height: 8px;
+    border: 1px solid var(--putih);
+    border-radius: 50%;
+}
+.slider-titik button:hover::before { background: rgb(255 255 255 / .5); }
+.slider-titik button[aria-current]::before { background: var(--putih); }
+
+@media (max-width: 860px) {
+    .slider-gambar::after { background: rgb(0 0 0 / .62); } /* di HP tulisan menutupi seluruh gambar */
+    .slider-titik { position: static; justify-content: center; margin-top: 1rem; }
+}
+
+/* Animasi tambahan. Tidak dijalankan kalau perangkat pengunjung diatur "kurangi gerakan". */
+@media (prefers-reduced-motion: no-preference) {
+    /* Foto yang tampil membesar pelan-pelan. */
+    .slide.aktif, .slide.keluar { animation: membesar 7s linear both; }
+
+    /* Judul, kalimat, dan form muncul dari bawah satu per satu saat halaman dibuka. */
+    .rambu-gambar > :is(h1, p, form) { animation: muncul .7s ease-out both; }
+    .rambu-gambar > p { animation-delay: .15s; }
+    .rambu-gambar > form { animation-delay: .3s; }
+}
+@keyframes membesar { from { scale: 1; } to { scale: 1.08; } }
+@keyframes muncul { from { opacity: 0; translate: 0 24px; } }

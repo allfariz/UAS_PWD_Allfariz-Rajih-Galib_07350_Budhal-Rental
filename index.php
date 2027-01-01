@@ -3,15 +3,29 @@ require 'inc/fungsi.php';
 require 'inc/gambar_mobil.php';
 
 $mobil   = $db->query('SELECT * FROM mobil WHERE aktif = 1 ORDER BY harga LIMIT 6')->fetchAll();
-$parade  = $db->query('SELECT * FROM mobil WHERE aktif = 1 AND foto IS NULL ORDER BY RAND() LIMIT 3')->fetchAll();
+// Mobil di gambar jalan selalu berupa ilustrasi, jadi kolom foto sengaja dikosongkan.
+$parade  = $db->query('SELECT nama, tipe, warna, NULL AS foto FROM mobil WHERE aktif = 1 ORDER BY RAND() LIMIT 3')->fetchAll();
 $artikel = $db->query('SELECT id, judul, dibuat FROM artikel ORDER BY dibuat DESC LIMIT 3')->fetchAll();
 $besok   = date('Y-m-d', strtotime('+1 day'));
 
+// Semua gambar di folder ini otomatis masuk slider, urut sesuai nama file.
+$slider = glob('assets/img/slider/*.{jpg,jpeg,png,webp}', GLOB_BRACE);
+
+// Angka waktu ubah file ditempel di alamatnya, supaya browser selalu mengambil versi terbaru.
+$versi = fn($file) => $file . '?v=' . filemtime(__DIR__ . '/' . $file);
+
 require 'inc/header.php';
 ?>
+<link rel="stylesheet" href="<?= $versi('assets/css/slider.css') ?>">
+<script type="module" src="<?= $versi('assets/js/slider.js') ?>"></script>
 <section class="hero">
     <div class="wadah">
-        <div class="rambu">
+        <div class="rambu rambu-gambar" id="slider">
+            <div class="slider-gambar" aria-hidden="true">
+                <?php foreach ($slider as $i => $gambar): ?>
+                    <img class="slide<?= $i === 0 ? ' aktif' : '' ?>" src="<?= e($versi($gambar)) ?>" alt="">
+                <?php endforeach ?>
+            </div>
             <h1>Mau budhal kapan?</h1>
             <p>Pilih tanggalnya, kami tunjukkan mobil yang masih kosong di Semarang.</p>
             <form class="cari-tanggal" action="mobil.php" method="get" data-rentang>
@@ -23,6 +37,7 @@ require 'inc/header.php';
                 </label>
                 <button class="tombol tombol-kuning" type="submit">Cari mobil</button>
             </form>
+            <div class="slider-titik" id="slider-titik"></div>
         </div>
     </div>
     <div class="jalan" aria-hidden="true">
