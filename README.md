@@ -1,6 +1,6 @@
 # Budhal, web rental mobil
 
-Proyek UAS Pemrograman Web Dasar. Dibuat dengan HTML, CSS, JavaScript, PHP native, dan MySQL, tanpa framework.
+Proyek UAS Pemrograman Web Dasar. Dibuat dengan HTML, CSS, JavaScript, PHP.
 
 ## Fitur
 
